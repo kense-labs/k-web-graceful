@@ -1,6 +1,6 @@
 # k-web-graceful
 
-K0460 · 优雅停服 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0460 · 优雅停服 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 优雅停服排空状态机（RUNNING -> DRAINING -> STOPPED）：拒绝新请求、扣减在途请求、强制超时截止判定。
 
@@ -11,7 +11,7 @@ K0460 · 优雅停服 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_graceful;`：
 
 ```sh
-k add kense-labs/k-web-graceful --version "^0.1.0"
+k add kense-labs/k-web-graceful --version "^0.1.1"
 k lock
 k audit
 ```
