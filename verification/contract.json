@@ -1,0 +1,8 @@
+{
+  "scope": "优雅停服排空状态机（RUNNING -> DRAINING -> STOPPED）：拒绝新请求、扣减在途请求、强制超时截止判定。",
+  "domain": "运行/排空/已停状态、在途请求完成数、停服截止时刻与非法负数输入组合。",
+  "mutant": [
+    "now_ms >= srv.deadline_ms",
+    "now_ms > srv.deadline_ms"
+  ]
+}
