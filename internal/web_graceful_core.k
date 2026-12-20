@@ -1,4 +1,4 @@
-namespace core;
+namespace web_graceful_core;
 import std;
 
 // Phase: 0=RUNNING, 1=DRAINING, 2=STOPPED

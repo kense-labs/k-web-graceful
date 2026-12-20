@@ -1,6 +1,6 @@
 namespace web_graceful;
 import std;
-import .internal.core;
+import .internal.web_graceful_core;
 
 struct ServerDrain {
     phase:       i64 = 0, // 0=RUNNING, 1=DRAINING, 2=STOPPED
@@ -48,7 +48,7 @@ fn drain_requests(srv: ServerDrain&, completed_now: i64, now_ms: i64) -> DrainRe
     }
     srv.inflight -= completed_now;
     let timed_out = srv.phase == 1 && now_ms >= srv.deadline_ms;
-    let np = core::next_phase(srv.phase, srv.inflight, timed_out);
+    let np = web_graceful_core::next_phase(srv.phase, srv.inflight, timed_out);
     if np == 2 && srv.inflight > 0 {
         srv.forced_drop = srv.inflight;
     }
