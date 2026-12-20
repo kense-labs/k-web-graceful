@@ -21,5 +21,11 @@ fn main() {
     // 03: deadline reached forces stop with forced_drop > 0
     let r3 = web_graceful::drain_requests(srv2, 1, 150);
     assert(r3.ok && r3.phase == 2 && !r3.clean_stop && srv2.forced_drop == 1);
+    // diagnostic coverage
+    assert(web_graceful::graceful_diagnostic(0) == "ok");
+    assert(web_graceful::graceful_diagnostic(1) == "invalid_drain_arguments");
+    assert(web_graceful::graceful_diagnostic(2) == "server_already_stopped");
+    assert(web_graceful::graceful_diagnostic(99) == "unknown_graceful_error");
+    assert(web_graceful::graceful_diagnostic(-1) == "unknown_graceful_error");
     print("E2E OK");
 }
