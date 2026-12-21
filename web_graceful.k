@@ -18,20 +18,20 @@ struct DrainResult {
     accepting_new: bool = false,
 }
 
-fn new_server(inflight: i64) -> ServerDrain {
+inline fn new_server(inflight: i64) -> ServerDrain {
     var inf = inflight;
     if inf < 0 { inf = 0; }
     return ServerDrain { phase: 0, inflight: inf, .. };
 }
 
-fn graceful_diagnostic(rc: i64) -> const u8[:] {
+inline fn graceful_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_drain_arguments"; }
     if rc == 2 { return "server_already_stopped"; }
     return "unknown_graceful_error";
 }
 
-fn begin_drain(srv: ServerDrain&, now_ms: i64, timeout_ms: i64) -> bool {
+inline fn begin_drain(srv: ServerDrain&, now_ms: i64, timeout_ms: i64) -> bool {
     if srv.phase != 0 || now_ms < 0 || timeout_ms <= 0 { return false; }
     srv.phase = 1;
     srv.deadline_ms = now_ms + timeout_ms;
@@ -39,7 +39,7 @@ fn begin_drain(srv: ServerDrain&, now_ms: i64, timeout_ms: i64) -> bool {
     return true;
 }
 
-fn drain_requests(srv: ServerDrain&, completed_now: i64, now_ms: i64) -> DrainResult {
+inline fn drain_requests(srv: ServerDrain&, completed_now: i64, now_ms: i64) -> DrainResult {
     if completed_now < 0 || now_ms < 0 || completed_now > srv.inflight {
         return DrainResult { ok: false, rc: 1, phase: srv.phase, inflight: srv.inflight, .. };
     }
